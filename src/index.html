@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 娘桌宠</title>
+  <link rel="stylesheet" href="pet.css" />
+</head>
+<body>
+  <div id="stage" class="stage">
+    <!-- Speech / Reminder Bubble -->
+    <div id="bubble" class="bubble hidden" role="status" aria-live="polite">
+      <div id="bubble-text" class="bubble-text"></div>
+      <div id="bubble-actions" class="bubble-actions hidden">
+        <button id="bubble-ack-btn" class="bubble-btn" type="button">好哒，已活动 ✨</button>
+      </div>
+    </div>
+
+    <!-- Floating particles (hearts / sparkles) -->
+    <div id="particles" class="particles" aria-hidden="true"></div>
+
+    <!-- Compact Right-Click Quick Menu -->
+    <div id="quick-menu" class="quick-menu hidden" role="menu">
+      <div class="qm-header">
+        <span id="qm-title">🐾 Gemini 娘</span>
+        <span id="qm-affection" class="qm-badge">♥ 0</span>
+      </div>
+      <button class="qm-item" data-cmd="open_panel">🎛️ 106 动作图鉴与详细设置</button>
+      <div class="qm-sep"></div>
+      <button class="qm-item" data-cmd="toggle_pomodoro" id="qm-pomo">🍅 开始番茄钟 (25m)</button>
+      <button class="qm-item" data-cmd="toggle_patrol" id="qm-patrol">🐾 任务栏巡逻：开</button>
+      <button class="qm-item" data-cmd="decide_meal">🍜 今天吃什么（随机美食）</button>
+      <button class="qm-item" data-cmd="random_action">🎲 随机表演一个动作</button>
+      <div class="qm-sep"></div>
+      <div class="qm-row">
+        <button class="qm-chip" data-size="84">迷你</button>
+        <button class="qm-chip" data-size="110">紧凑</button>
+        <button class="qm-chip" data-size="136">标准</button>
+        <button class="qm-chip" data-size="168">大号</button>
+      </div>
+      <div class="qm-row">
+        <button class="qm-chip" data-cmd="toggle_bubble" id="qm-bubble">💬 气泡</button>
+        <button class="qm-chip" data-cmd="toggle_mute" id="qm-mute">🔊 音效</button>
+        <button class="qm-chip" data-cmd="toggle_dnd" id="qm-dnd">🌙 勿扰</button>
+        <button class="qm-chip" data-cmd="toggle_edge" id="qm-edge">📌 贴边</button>
+      </div>
+      <div class="qm-sep"></div>
+      <button class="qm-item" data-cmd="reset_position">📍 回到任务栏右下角</button>
+      <button class="qm-item qm-danger" data-cmd="quit">⏻ 退出桌宠</button>
+    </div>
+
+    <!-- Pet Visual Container (A/B double-buffered VP9-Alpha videos + idle.png fallback) -->
+    <div id="pet-box" class="pet-box" title="左键轻戳 / 拖拽抛掷 / Ctrl+滚轮缩放 / 右键菜单">
+      <div id="festival-aura" class="festival-aura hidden"></div>
+      <img id="fallback-poster" class="pet-media visible" alt="Gemini 娘" draggable="false" />
+      <video id="video-a" class="pet-media" muted playsinline preload="auto"></video>
+      <video id="video-b" class="pet-media" muted playsinline preload="auto"></video>
+    </div>
+
+    <!-- Minimal Pomodoro Countdown Pill -->
+    <div id="pomo-pill" class="pomo-pill hidden" title="左键暂停/继续 · 右键重置番茄钟">
+      <span id="pomo-icon">🍅</span>
+      <span id="pomo-time">25:00</span>
+    </div>
+  </div>
+
+  <script type="module" src="pet.js"></script>
+</body>
+</html>

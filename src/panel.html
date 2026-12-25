@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini 娘桌宠 · 控制中心</title>
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <div class="panel-shell">
+    <header class="topbar">
+      <div>
+        <h1>🐾 Gemini 娘桌面伴侣</h1>
+        <p id="asset-summary" class="subtitle">正在扫描本地素材…</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-rescan" class="btn secondary" type="button">🔄 扫描素材</button>
+        <button id="btn-open-dir" class="btn secondary" type="button">📂 素材目录</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="actions">🎬 动作图鉴</button>
+      <button class="tab" data-tab="pomo">🍅 番茄钟与久坐</button>
+      <button class="tab" data-tab="patrol">🐾 巡逻与饭点</button>
+      <button class="tab" data-tab="general">⚙️ 外观与低内存</button>
+    </nav>
+
+    <main class="content">
+      <!-- Tab 1: 106 Actions Gallery -->
+      <section id="tab-actions" class="tab-pane active">
+        <div class="toolbar">
+          <input id="action-search" class="input" type="search" placeholder="搜索动作名称或 ID（如 hotpot、小提琴、烟花）" />
+          <button id="btn-random-act" class="btn primary" type="button">🎲 随机</button>
+          <button id="btn-meal-decide" class="btn accent" type="button">🍜 吃什么</button>
+        </div>
+        <div id="cat-pills" class="cat-pills"></div>
+        <div id="action-grid" class="action-grid"></div>
+      </section>
+
+      <!-- Tab 2: Pomodoro & Sedentary -->
+      <section id="tab-pomo" class="tab-pane">
+        <div class="card">
+          <h2>🍅 番茄钟专注计时</h2>
+          <p class="hint">专注时桌宠会自动暂停巡逻、安静陪伴；结束时播报庆祝动画与提示音。</p>
+          <div class="row-actions">
+            <button id="btn-pomo-toggle" class="btn primary" type="button">▶️ 开始 / 暂停番茄钟</button>
+            <button id="btn-pomo-reset" class="btn secondary" type="button">🔄 重置</button>
+          </div>
+          <div class="preset-row">
+            <span class="label">快速预设：</span>
+            <button class="chip" data-preset="25,5,15">经典 25 / 5</button>
+            <button class="chip" data-preset="45,10,20">深度 45 / 10</button>
+            <button class="chip" data-preset="50,10,20">高效 50 / 10</button>
+          </div>
+          <div class="form-grid">
+            <label>专注时长（分钟）<input id="pomoFocusMin" type="number" min="1" max="180" /></label>
+            <label>短休息（分钟）<input id="pomoShortBreakMin" type="number" min="1" max="60" /></label>
+            <label>长休息（分钟）<input id="pomoLongBreakMin" type="number" min="1" max="90" /></label>
+            <label>每几轮长休息<input id="pomoLongBreakEvery" type="number" min="2" max="8" /></label>
+          </div>
+          <label class="switch-row">
+            <span>在桌宠下方显示迷你倒计时胶囊</span>
+            <input id="pomoShowPill" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>💧 久坐 / 喝水提醒</h2>
+          <p class="hint">达到设定时长后，桌宠会伸懒腰、敲桌面提醒你起来活动一下。</p>
+          <label class="switch-row">
+            <span>开启久坐提醒</span>
+            <input id="sedentaryEnabled" type="checkbox" />
+          </label>
+          <div class="form-grid">
+            <label>提醒间隔（分钟）<input id="sedentaryIntervalMin" type="number" min="10" max="180" /></label>
+          </div>
+          <div class="row-actions">
+            <button id="btn-sedentary-reset" class="btn secondary" type="button">✨ 我刚活动完，重置计时</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Taskbar Patrol & Mealtime -->
+      <section id="tab-patrol" class="tab-pane">
+        <div class="card">
+          <h2>🐾 任务栏自动巡逻</h2>
+          <p class="hint">自动识别 Windows 任务栏高度，沿任务栏上沿左右散步、张望；鼠标悬停、拖拽或专注时自动暂停。</p>
+          <label class="switch-row">
+            <span>开启任务栏自动巡逻</span>
+            <input id="patrolEnabled" type="checkbox" />
+          </label>
+          <label class="select-row">
+            <span>巡逻速度</span>
+            <select id="patrolSpeed" class="input">
+              <option value="chill">悠闲慢步</option>
+              <option value="normal">标准轻快（推荐）</option>
+              <option value="lively">活泼小跑</option>
+            </select>
+          </label>
+          <div class="row-actions">
+            <button id="btn-reset-pos" class="btn secondary" type="button">📍 回到任务栏右下角</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🍜 饭点智能动画</h2>
+          <p class="hint">到点自动播放对应美食/关怀动画（每天每时段自动触发一次；已装 106 扩展包自动解锁火锅、大闸蟹、早餐等专属动画）。</p>
+          <label class="switch-row">
+            <span>开启饭点自动提醒与动画</span>
+            <input id="mealEnabled" type="checkbox" />
+          </label>
+          <div class="meal-list">
+            <div class="meal-item">
+              <span>🥐 早餐</span>
+              <input id="mealBreakfast" type="time" />
+              <button class="chip" data-test-meal="breakfast" type="button">试播</button>
+            </div>
+            <div class="meal-item">
+              <span>🍱 午餐</span>
+              <input id="mealLunch" type="time" />
+              <button class="chip" data-test-meal="lunch" type="button">试播</button>
+            </div>
+            <div class="meal-item">
+              <span>🧋 下午茶</span>
+              <input id="mealTea" type="time" />
+              <button class="chip" data-test-meal="tea" type="button">试播</button>
+            </div>
+            <div class="meal-item">
+              <span>🍲 晚餐</span>
+              <input id="mealDinner" type="time" />
+              <button class="chip" data-test-meal="dinner" type="button">试播</button>
+            </div>
+            <div class="meal-item">
+              <span>🌙 深夜关怀</span>
+              <input id="mealNight" type="time" />
+              <button class="chip" data-test-meal="night" type="button">试播</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 4: General & Low-RAM -->
+      <section id="tab-general" class="tab-pane">
+        <div class="card">
+          <h2>⚡ 外观与低内存优化</h2>
+          <label class="range-row">
+            <span>桌宠尺寸：<strong id="size-val">132px</strong></span>
+            <input id="size" type="range" min="72" max="200" step="2" />
+          </label>
+          <label class="range-row">
+            <span>音效音量：<strong id="vol-val">70%</strong></span>
+            <input id="volume" type="range" min="0" max="1" step="0.05" />
+          </label>
+          <label class="switch-row">
+            <span>优先加载 320p 低内存版素材（<code>assets/webm_320p</code>）</span>
+            <input id="lowRamMode" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>静音模式</span>
+            <input id="muted" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>零文字气泡模式（仅展示动作，不遮挡屏幕）</span>
+            <input id="zeroBubble" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>开启全量随机动作池</span>
+            <input id="randomPool" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>勿扰模式（暂停随机动作与久坐/饭点打断）</span>
+            <input id="dnd" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>窗口始终置顶</span>
+            <input id="alwaysOnTop" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>番茄钟 / 久坐 / 饭点发送 Windows 系统通知</span>
+            <input id="nativeNotify" type="checkbox" />
+          </label>
+          <label class="switch-row">
+            <span>Windows 开机自动启动</span>
+            <input id="autostart" type="checkbox" />
+          </label>
+        </div>
+
+        <div class="card">
+          <h2>🏮 节日氛围装扮</h2>
+          <label class="select-row">
+            <span>节日模式（内置中国农历引擎）</span>
+            <select id="festivalOverride" class="input"></select>
+          </label>
+          <p class="hint" id="affection-stat">当前累计好感度：♥ 0 · 关闭本控制窗口后，面板 WebView 将彻底释放以保持最低内存占用。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

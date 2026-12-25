@@ -1,0 +1,316 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, -apple-system, sans-serif;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Pet Container: anchored at bottom center so feet rest right on the Windows taskbar */
+.pet-box {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 132px;
+  height: 132px;
+  transform: translateX(-50%);
+  cursor: grab;
+  pointer-events: auto;
+  transition: transform 0.16s ease, opacity 0.2s ease;
+  will-change: transform;
+}
+
+.pet-box.dragging {
+  cursor: grabbing;
+}
+
+.pet-box.edge-peeking {
+  transform: translateX(-50%) translateY(58%);
+  opacity: 0.88;
+}
+
+.pet-box.edge-peeking:hover {
+  transform: translateX(-50%) translateY(22%);
+  opacity: 1;
+}
+
+.pet-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.1s linear;
+  filter: drop-shadow(0 4px 8px rgba(24, 18, 30, 0.22));
+}
+
+.pet-media.visible {
+  opacity: 1;
+}
+
+.pet-box.facing-left .pet-media {
+  transform: scaleX(-1);
+}
+
+/* Subtle fallback breathing when .webm assets are not downloaded yet */
+@keyframes gentle-breathe {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-3px) scaleY(1.015); }
+}
+
+#fallback-poster.breathing {
+  animation: gentle-breathe 2.6s ease-in-out infinite;
+}
+
+/* Subtle festival ambiance glow */
+.festival-aura {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  width: 82%;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  filter: blur(10px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.festival-aura.spring,
+.festival-aura.lantern { background: radial-gradient(circle, #ff4d4f, transparent 70%); }
+.festival-aura.christmas { background: radial-gradient(circle, #38d39f, transparent 70%); }
+.festival-aura.halloween { background: radial-gradient(circle, #ff922b, transparent 70%); }
+.festival-aura.mid_autumn,
+.festival-aura.late_night { background: radial-gradient(circle, #ffd43b, transparent 70%); }
+.festival-aura.valentine,
+.festival-aura.qixi { background: radial-gradient(circle, #ff7eb6, transparent 70%); }
+.festival-aura.dragon_boat { background: radial-gradient(circle, #51cf66, transparent 70%); }
+
+/* Speech Bubble */
+.bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 146px;
+  transform: translateX(-50%);
+  max-width: 244px;
+  min-width: 96px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 251, 246, 0.94);
+  color: #2b2421;
+  border: 1px solid rgba(235, 160, 185, 0.55);
+  box-shadow: 0 6px 18px rgba(32, 20, 28, 0.16);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  pointer-events: auto;
+  animation: bubble-pop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 251, 246, 0.94);
+  border-right: 1px solid rgba(235, 160, 185, 0.55);
+  border-bottom: 1px solid rgba(235, 160, 185, 0.55);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@keyframes bubble-pop {
+  from { opacity: 0; transform: translateX(-50%) translateY(6px) scale(0.94); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+}
+
+.bubble-actions {
+  margin-top: 6px;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bubble-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #f06595, #f59f00);
+  cursor: pointer;
+}
+
+.bubble-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* Minimal Pomodoro Pill */
+.pomo-pill {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(30, 27, 34, 0.84);
+  color: #fff7ef;
+  border: 1px solid rgba(255, 185, 130, 0.45);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 25;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.pomo-pill.paused {
+  opacity: 0.72;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.pomo-pill.break {
+  background: rgba(25, 65, 50, 0.88);
+  border-color: rgba(105, 219, 124, 0.55);
+}
+
+/* Particles */
+.particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.particle {
+  position: absolute;
+  font-size: 14px;
+  animation: float-up 0.9s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes float-up {
+  0% { opacity: 0.95; transform: translate(-50%, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate(-50%, -44px) scale(1.2); }
+}
+
+/* Compact Right-Click Quick Menu */
+.quick-menu {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 236px;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(31, 30, 29, 0.95);
+  color: #f6f1ea;
+  border: 1px solid rgba(255, 210, 175, 0.22);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  pointer-events: auto;
+  z-index: 50;
+  font-size: 12px;
+}
+
+.qm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 6px 6px;
+  font-weight: 600;
+  color: #ffd8b8;
+}
+
+.qm-badge {
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: rgba(240, 101, 149, 0.24);
+  color: #ffadd2;
+}
+
+.qm-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #f3ede6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.qm-item:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.qm-item.qm-danger {
+  color: #ff8787;
+}
+
+.qm-sep {
+  height: 1px;
+  margin: 5px 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.qm-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 3px 2px;
+}
+
+.qm-chip {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  padding: 4px 2px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6dfd8;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.qm-chip:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.qm-chip.active {
+  background: rgba(240, 101, 149, 0.34);
+  border-color: rgba(240, 101, 149, 0.72);
+  color: #fff;
+}

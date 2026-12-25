@@ -1,0 +1,9 @@
+node_modules/
+src-tauri/target/
+assets/webm/*.webm
+assets/webm_320p/*.webm
+*.zip
+*.exe
+*.msi
+.DS_Store
+Thumbs.db
